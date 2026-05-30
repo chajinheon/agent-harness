@@ -1,0 +1,53 @@
+# Agent Harness v4.0 — Constitutional Config
+# This is a sample configuration file. Customize paths and patterns for your environment.
+
+secrets:
+  patterns:
+    - "*.env"
+    - "**/.env"
+    - ".env.*"
+    - "secrets.*"
+    - "*.pem"
+    - "*_key"
+    - "*_secret"
+    - "*.p12"
+    - "*.pfx"
+    - "id_rsa*"
+    - "*.credentials"
+    - "oauth_creds*"
+  query_blocklist:
+    - "API_KEY"
+    - "SECRET"
+    - "PASSWORD"
+    - "PRIVATE_KEY"
+    - "access_token"
+
+red_lane:
+  blocked_commands:
+    - "git push"
+    - "rm -rf"
+    - "vercel --prod"
+    - "firebase deploy"
+    - "kubectl apply"
+  protected_paths:
+    # Add your protected paths here using glob patterns
+    # Example: "/path/to/protected/project/**"
+    - ""
+
+preserve:
+  protected_overwrite:
+    # Add paths that should never be overwritten
+    # Example: "/path/to/memory.md"
+    - ""
+
+stop_gate:
+  completion_claims_ko:
+    - "완료됐"
+    - "완성됐"
+    - "완료되었"
+    - "다 됐"
+    - "끝났"
+  completion_claims_en:
+    - "completed"
+    - "finished"
+    - "all done"
